@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post">
+    Фамилия: <input name="surname" required><br><br>
+    Имя: <input name="name" required><br><br>
+    Возраст: <input name="age" type="number" required><br><br>
+    Должность: <input name="position" required><br><br>
+    Профессия: <input name="speciality" required><br><br>
+    Адрес: <input name="address" required><br><br>
+    Email: <input name="email" type="email" required><br><br>
+    Пароль: <input name="password" type="password" required><br><br>
+    <button>Зарегистрироваться</button>
+</form>
+{% endblock %}

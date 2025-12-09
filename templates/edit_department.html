@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Редактировать департамент</h2>
+<form method="post">
+    Название:<br>
+    <input name="title" value="{{ department.title }}" required><br><br>
+
+    Руководитель (ID):<br>
+    <input name="chief" type="number" value="{{ department.chief }}" required><br><br>
+
+    Список ID участников (через запятую):<br>
+    <input name="members" value="{{ department.members }}" required><br><br>
+
+    Email:<br>
+    <input name="email" type="email" value="{{ department.email }}" required><br><br>
+
+    <button type="submit">Сохранить</button>
+</form>
+<a href="{{ url_for('departments') }}">← Назад к списку</a>
+{% endblock %}

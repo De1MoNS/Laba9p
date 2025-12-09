@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список работ</h2>
+{% if user %}
+    <a href="{{ url_for('add_job') }}">Добавить работу</a><br><br>
+{% endif %}
+{% for job in jobs %}
+    <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <h3>{{ job.job }}</h3>
+        <p><b>Ответственный:</b> {{ job.team_leader_user.surname }} {{ job.team_leader_user.name }}</p>
+        <p><b>Длительность:</b> {{ job.work_size }} ч</p>
+        <p><b>Команда:</b> {{ job.collaborators or '—' }}</p>
+        <p><b>Завершена:</b> {{ 'Да' if job.is_finished else 'Нет' }}</p>
+        <p><b>Категории:</b> {{ categories[job.id] }}</p>
+        {% if user and (user.id == 1 or user.id == job.team_leader) %}
+            <a href="{{ url_for('edit_job', job_id=job.id) }}">Изменить</a> |
+            <a href="{{ url_for('delete_job', job_id=job.id) }}" onclick="return confirm('Удалить?')">Удалить</a>
+        {% endif %}
+    </div>
+{% endfor %}
+<a href="{{ url_for('departments') }}">Департаменты</a>
+{% endblock %}

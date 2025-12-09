@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Добавить работу</h2>
+<form method="post">
+    Описание: <input name="job" required><br><br>
+    Объём (часов): <input name="work_size" type="number" required><br><br>
+    Участники (ID через запятую): <input name="collaborators"><br><br>
+    Завершена: <input type="checkbox" name="is_finished"><br><br>
+    Категории:<br>
+    {% for cat in categories %}
+        <label><input type="checkbox" name="categories" value="{{ cat.id }}"> {{ cat.name }}</label><br>
+    {% endfor %}
+    <br>
+    <button>Создать</button>
+</form>
+{% endblock %}

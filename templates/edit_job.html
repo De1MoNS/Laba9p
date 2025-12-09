@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Редактировать работу</h2>
+<form method="post">
+    Описание: <input name="job" value="{{ job.job }}" required><br><br>
+    Объём (часов): <input name="work_size" value="{{ job.work_size }}" type="number" required><br><br>
+    Участники: <input name="collaborators" value="{{ job.collaborators }}"><br><br>
+    Завершена: <input type="checkbox" name="is_finished" {% if job.is_finished %}checked{% endif %}><br><br>
+    Категории:<br>
+    {% for cat in categories %}
+        <label>
+            <input type="checkbox" name="categories" value="{{ cat.id }}"
+            {% if cat.id in job_cats %}checked{% endif %}> {{ cat.name }}
+        </label><br>
+    {% endfor %}
+    <br>
+    <button>Сохранить</button>
+</form>
+{% endblock %}
